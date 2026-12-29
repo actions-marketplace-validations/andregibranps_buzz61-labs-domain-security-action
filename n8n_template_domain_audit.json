@@ -1,0 +1,57 @@
+{
+  "name": "Auto-Audit Client Domain Security (SPF, DMARC, TLS, Headers)",
+  "nodes": [
+    {
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300],
+      "parameters": {
+        "rule": { "interval": [{ "field": "weeks", "weeksInterval": 1 }] }
+      }
+    },
+    {
+      "name": "Set Client Domain",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 300],
+      "parameters": {
+        "values": { "string": [{ "name": "domain", "value": "example.com" }] }
+      }
+    },
+    {
+      "name": "Domain Posture Audit API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://domain-security-email-posture-api.p.rapidapi.com/v1/audit?domain={{$json.domain}}&lang=en",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "YOUR_RAPIDAPI_KEY" },
+            { "name": "X-RapidAPI-Host", "value": "domain-security-email-posture-api.p.rapidapi.com" }
+          ]
+        },
+        "options": { "timeout": 15000 }
+      }
+    },
+    {
+      "name": "If Grade Below B",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [880, 300],
+      "parameters": {
+        "conditions": {
+          "number": [{ "value1": "={{$json.trust_score}}", "operation": "smaller", "value2": 80 }]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": { "main": [[{ "node": "Set Client Domain", "type": "main", "index": 0 }]] },
+    "Set Client Domain": { "main": [[{ "node": "Domain Posture Audit API", "type": "main", "index": 0 }]] },
+    "Domain Posture Audit API": { "main": [[{ "node": "If Grade Below B", "type": "main", "index": 0 }]] }
+  }
+}

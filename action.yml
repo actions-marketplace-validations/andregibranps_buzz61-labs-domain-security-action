@@ -1,0 +1,36 @@
+name: "Domain Security Posture Audit"
+description: "Run a passive security & email posture audit (DNS, SPF, DKIM, DMARC, TLS, HTTP headers) on every deploy."
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  domain:
+    description: "Domain to audit (e.g. example.com)"
+    required: true
+  rapidapi_key:
+    description: "Your RapidAPI key (subscribe free at https://rapidapi.com/buzz61labs/api/domain-security-email-posture-api)"
+    required: true
+  rapidapi_host:
+    description: "RapidAPI host"
+    required: false
+    default: "domain-security-email-posture-api.p.rapidapi.com"
+  min_score:
+    description: "Fail the workflow if trust_score is below this value"
+    required: false
+    default: "70"
+runs:
+  using: "composite"
+  steps:
+    - name: Audit Domain Posture
+      shell: bash
+      run: |
+        RESP=$(curl -sf "https://${{ inputs.rapidapi_host }}/v1/audit?domain=${{ inputs.domain }}&lang=en" \
+          -H "X-RapidAPI-Key: ${{ inputs.rapidapi_key }}" \
+          -H "X-RapidAPI-Host: ${{ inputs.rapidapi_host }}")
+        SCORE=$(echo "$RESP" | python3 -c "import sys,json; print(json.load(sys.stdin)['trust_score'])")
+        GRADE=$(echo "$RESP" | python3 -c "import sys,json; print(json.load(sys.stdin)['grade'])")
+        echo "Domain: ${{ inputs.domain }} | Score: ${SCORE}/100 | Grade: ${GRADE}"
+        if [ "$SCORE" -lt "${{ inputs.min_score }}" ]; then
+          echo "::error::Domain posture score ${SCORE} is below threshold ${{ inputs.min_score }}"
+          exit 1
+        fi
