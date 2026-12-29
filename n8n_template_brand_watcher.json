@@ -1,0 +1,60 @@
+{
+  "name": "Weekly Brand Impersonation & Typosquatting Watcher",
+  "nodes": [
+    {
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 120],
+      "parameters": {
+        "content": "## Buzz61 Labs — Brand Watcher\n1. Get a free RapidAPI key: https://rapidapi.com/buzz61labs/api/brand-impersonation-typosquatting-watcher-api\n2. Replace `YOUR_RAPIDAPI_KEY` in the HTTP node.\n3. Replace `example.com` with your brand domain.",
+        "height": 140,
+        "width": 440
+      }
+    },
+    {
+      "name": "Schedule Weekly",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 320],
+      "parameters": { "rule": { "interval": [{ "field": "weeks", "weeksInterval": 1 }] } }
+    },
+    {
+      "name": "Brand Watcher API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 320],
+      "parameters": {
+        "method": "POST",
+        "url": "https://brand-impersonation-typosquatting-watcher-api.p.rapidapi.com/v1/watch",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-RapidAPI-Key", "value": "YOUR_RAPIDAPI_KEY" },
+            { "name": "X-RapidAPI-Host", "value": "brand-impersonation-typosquatting-watcher-api.p.rapidapi.com" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domain\":\"example.com\",\"max_candidates\":15}",
+        "options": { "timeout": 30000 }
+      }
+    },
+    {
+      "name": "If Active Lookalikes Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 320],
+      "parameters": {
+        "conditions": {
+          "number": [{ "value1": "={{$json.new_active_count}}", "operation": "larger", "value2": 0 }]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Weekly": { "main": [[{ "node": "Brand Watcher API", "type": "main", "index": 0 }]] },
+    "Brand Watcher API": { "main": [[{ "node": "If Active Lookalikes Found", "type": "main", "index": 0 }]] }
+  }
+}

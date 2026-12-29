@@ -1,0 +1,60 @@
+{
+  "name": "Automated Public Feed & Opportunity Monitor (RSS/Atom/Sitemap)",
+  "nodes": [
+    {
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 120],
+      "parameters": {
+        "content": "## Buzz61 Labs — Feed Monitor\n1. Get a free RapidAPI key: https://rapidapi.com/buzz61labs/api/public-feed-opportunity-monitor-api\n2. Replace `YOUR_RAPIDAPI_KEY` in the HTTP node.\n3. Change `source_url` and `keywords` to track opportunities.",
+        "height": 140,
+        "width": 440
+      }
+    },
+    {
+      "name": "Schedule Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 320],
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 6 }] } }
+    },
+    {
+      "name": "Feed Monitor API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 320],
+      "parameters": {
+        "method": "POST",
+        "url": "https://public-feed-opportunity-monitor-api.p.rapidapi.com/v1/monitor",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-RapidAPI-Key", "value": "YOUR_RAPIDAPI_KEY" },
+            { "name": "X-RapidAPI-Host", "value": "public-feed-opportunity-monitor-api.p.rapidapi.com" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"source_url\":\"https://hnrss.org/frontpage\",\"keywords\":[\"AI\",\"API\"],\"webhook_channel\":\"n8n\"}",
+        "options": { "timeout": 30000 }
+      }
+    },
+    {
+      "name": "If New Items Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 320],
+      "parameters": {
+        "conditions": {
+          "number": [{ "value1": "={{$json.new_count}}", "operation": "larger", "value2": 0 }]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Every 6 Hours": { "main": [[{ "node": "Feed Monitor API", "type": "main", "index": 0 }]] },
+    "Feed Monitor API": { "main": [[{ "node": "If New Items Found", "type": "main", "index": 0 }]] }
+  }
+}

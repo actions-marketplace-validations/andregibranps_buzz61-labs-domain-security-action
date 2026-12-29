@@ -1,0 +1,31 @@
+{
+  "publisher": "Buzz61 Labs",
+  "contact": "andre@buzz61.com",
+  "github_showcase": "https://github.com/andregibranps/buzz61-labs-domain-security-action",
+  "services": [
+    {
+      "name": "buzz61-domain-posture",
+      "display_name": "Domain Security & Email Posture API",
+      "llms_txt": "https://buzz61-domain-posture-api.onrender.com/llms.txt",
+      "mcp_manifest": "https://buzz61-domain-posture-api.onrender.com/.well-known/mcp.json",
+      "rapidapi": "https://rapidapi.com/buzz61labs/api/domain-security-email-posture-api",
+      "apify": "https://apify.com/buzz61labs/domain-security-email-posture"
+    },
+    {
+      "name": "buzz61-brand-watcher",
+      "display_name": "Brand Impersonation & Typosquatting Watcher API",
+      "llms_txt": "https://buzz61-brand-watcher-api.onrender.com/llms.txt",
+      "mcp_manifest": "https://buzz61-brand-watcher-api.onrender.com/.well-known/mcp.json",
+      "rapidapi": "https://rapidapi.com/buzz61labs/api/brand-impersonation-typosquatting-watcher-api",
+      "apify": "https://apify.com/buzz61labs/brand-impersonation-typosquat-watcher"
+    },
+    {
+      "name": "buzz61-feed-monitor",
+      "display_name": "Public Feed & Opportunity Monitor API",
+      "llms_txt": "https://buzz61-feed-monitor-api.onrender.com/llms.txt",
+      "mcp_manifest": "https://buzz61-feed-monitor-api.onrender.com/.well-known/mcp.json",
+      "rapidapi": "https://rapidapi.com/buzz61labs/api/public-feed-opportunity-monitor-api",
+      "apify": "https://apify.com/buzz61labs/public-feed-opportunity-monitor"
+    }
+  ]
+}
