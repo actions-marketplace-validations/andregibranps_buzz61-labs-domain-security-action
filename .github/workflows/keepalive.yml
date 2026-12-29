@@ -1,0 +1,21 @@
+name: Render Free Keep-Alive
+
+on:
+  schedule:
+    - cron: "*/14 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping all 3 Buzz61 Labs API /health endpoints
+        run: |
+          for url in \
+            "https://buzz61-domain-posture-api.onrender.com/health" \
+            "https://buzz61-brand-watcher-api.onrender.com/health" \
+            "https://buzz61-feed-monitor-api.onrender.com/health"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$url")
+            echo "$url -> HTTP $code"
+            test "$code" -eq 200
+          done
