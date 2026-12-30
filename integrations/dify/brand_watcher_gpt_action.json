@@ -1,0 +1,33 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Buzz61 Labs — Brand Impersonation & Typosquatting Watcher API",
+    "version": "2.3.0",
+    "description": "OpenAPI schema ready for Dify, Flowise, and OpenAI Custom GPT Actions. Authenticate with X-RapidAPI-Key."
+  },
+  "servers": [{ "url": "https://brand-impersonation-typosquatting-watcher-api.p.rapidapi.com" }],
+  "paths": {
+    "/v1/watch": {
+      "post": {
+        "operationId": "watchBrand",
+        "summary": "Detect live typosquatting, combosquatting, and crt.sh phishing lookalikes with RDAP abuse lookup and takedown draft.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["domain"],
+                "properties": {
+                  "domain": { "type": "string" },
+                  "max_candidates": { "type": "integer", "default": 10 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Brand watch report JSON" } }
+      }
+    }
+  }
+}

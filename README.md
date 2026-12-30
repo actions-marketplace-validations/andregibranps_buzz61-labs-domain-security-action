@@ -31,9 +31,23 @@ Add this step to any workflow to block deploys when your domain's Trust Score dr
 
 ---
 
-## Quick Start — n8n Workflow Template
+## Quick Start — n8n (Templates + Community Node)
 
-Import [`n8n_template_domain_audit.json`](./n8n_template_domain_audit.json) directly into **n8n**, replace `YOUR_RAPIDAPI_KEY` with your free RapidAPI key (`50 req/mo` free tier), and run weekly automated audits with threshold alerts (`trust_score < 80`).
+- **3 Importable Templates:**
+  - [`n8n_template_domain_audit.json`](./n8n_template_domain_audit.json) — Weekly Domain Security Audit
+  - [`n8n_template_brand_watcher.json`](./n8n_template_brand_watcher.json) — Weekly Brand Typosquatting Watcher
+  - [`n8n_template_feed_monitor.json`](./n8n_template_feed_monitor.json) — Public Feed & Opportunity Monitor
+- **Community Node Package:** [`n8n-nodes-buzz61labs/`](./n8n-nodes-buzz61labs) (TypeScript node wrapping all 5 operations with built-in `X-RapidAPI-Key` credential field).
+
+---
+
+## More Ready-to-Use Integrations
+
+- **Installable MCP Server (Claude Desktop / Cursor / Smithery / Glama):** [`mcp_server/`](./mcp_server)
+- **Postman Collection v2.1:** [`integrations/postman/buzz61_labs.postman_collection.json`](./integrations/postman/buzz61_labs.postman_collection.json)
+- **Make.com Blueprint:** [`integrations/make/make_domain_audit_blueprint.json`](./integrations/make/make_domain_audit_blueprint.json)
+- **Dify / Flowise / OpenAI Custom GPT Actions (OpenAPI 3.1):** [`integrations/dify/`](./integrations/dify)
+- **MCP Discovery Manifest:** [`mcp_directory_manifest.json`](./mcp_directory_manifest.json)
 
 ---
 

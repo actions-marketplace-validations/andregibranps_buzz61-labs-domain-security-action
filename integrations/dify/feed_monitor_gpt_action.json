@@ -1,0 +1,53 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Buzz61 Labs — Public Feed & Opportunity Monitor API",
+    "version": "2.3.0",
+    "description": "OpenAPI schema ready for Dify, Flowise, and OpenAI Custom GPT Actions. Authenticate with X-RapidAPI-Key."
+  },
+  "servers": [{ "url": "https://public-feed-opportunity-monitor-api.p.rapidapi.com" }],
+  "paths": {
+    "/v1/discover": {
+      "post": {
+        "operationId": "discoverFeeds",
+        "summary": "Auto-discover RSS, Atom, and JSON feeds from any website URL.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["page_url"],
+                "properties": { "page_url": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Discovered feeds JSON" } }
+      }
+    },
+    "/v1/monitor": {
+      "post": {
+        "operationId": "monitorFeed",
+        "summary": "Monitor RSS/Atom/Sitemap/JSON feeds with keyword filtering, SHA-256 diffing, and webhook payloads.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["source_url"],
+                "properties": {
+                  "source_url": { "type": "string" },
+                  "keywords": { "type": "array", "items": { "type": "string" } },
+                  "webhook_channel": { "type": "string", "enum": ["n8n", "slack", "discord"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Feed monitor JSON" } }
+      }
+    }
+  }
+}

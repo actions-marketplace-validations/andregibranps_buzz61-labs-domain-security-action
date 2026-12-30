@@ -1,0 +1,50 @@
+{
+  "name": "Buzz61 Labs — Weekly Domain Security Audit",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": { "handleErrors": true, "useNewZLibDeCompress": true },
+      "mapper": {
+        "url": "https://domain-security-email-posture-api.p.rapidapi.com/v1/audit?domain=example.com&lang=en",
+        "serializeUrl": false,
+        "method": "get",
+        "headers": [
+          { "name": "X-RapidAPI-Key", "value": "YOUR_RAPIDAPI_KEY" },
+          { "name": "X-RapidAPI-Host", "value": "domain-security-email-posture-api.p.rapidapi.com" }
+        ],
+        "parseResponse": true,
+        "timeout": 30
+      },
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Get a free key (50 req/mo): https://rapidapi.com/buzz61labs/api/domain-security-email-posture-api"
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "filter": {
+        "name": "Alert if Trust Score < 80",
+        "conditions": [
+          [
+            { "a": "{{1.data.trust_score}}", "b": "80", "o": "number:less" }
+          ]
+        ]
+      },
+      "mapper": {
+        "name": "security_alert",
+        "scope": "roundtrip",
+        "value": "Domain {{1.data.domain}} scored {{1.data.trust_score}}/100 ({{1.data.grade}}): {{1.data.summary}}"
+      },
+      "metadata": { "designer": { "x": 300, "y": 0 } }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "sequential": false, "confidential": false, "dataloss": false }
+  }
+}

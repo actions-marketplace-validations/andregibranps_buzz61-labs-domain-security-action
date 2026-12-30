@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Buzz61 Labs — Security & Automation APIs",
+    "description": "Ready-to-use Postman Collection for all 3 Buzz61 Labs APIs on RapidAPI. Set the `rapidapi_key` collection variable to start.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "rapidapi_key", "value": "YOUR_RAPIDAPI_KEY", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Domain Security — Audit Domain",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-RapidAPI-Key", "value": "{{rapidapi_key}}" },
+          { "key": "X-RapidAPI-Host", "value": "domain-security-email-posture-api.p.rapidapi.com" }
+        ],
+        "url": "https://domain-security-email-posture-api.p.rapidapi.com/v1/audit?domain=example.com&lang=en"
+      }
+    },
+    {
+      "name": "2. Domain Security — Compare vs Competitor",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-RapidAPI-Key", "value": "{{rapidapi_key}}" },
+          { "key": "X-RapidAPI-Host", "value": "domain-security-email-posture-api.p.rapidapi.com" }
+        ],
+        "url": "https://domain-security-email-posture-api.p.rapidapi.com/v1/compare?domain=example.com&competitor=cloudflare.com&lang=en"
+      }
+    },
+    {
+      "name": "3. Domain Security — White-Label HTML Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-RapidAPI-Key", "value": "{{rapidapi_key}}" },
+          { "key": "X-RapidAPI-Host", "value": "domain-security-email-posture-api.p.rapidapi.com" }
+        ],
+        "url": "https://domain-security-email-posture-api.p.rapidapi.com/v1/report/html?domain=example.com&brand_name=YourAgency"
+      }
+    },
+    {
+      "name": "4. Brand Watcher — Watch Lookalikes",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-RapidAPI-Key", "value": "{{rapidapi_key}}" },
+          { "key": "X-RapidAPI-Host", "value": "brand-impersonation-typosquatting-watcher-api.p.rapidapi.com" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"domain\":\"example.com\",\"max_candidates\":10}" },
+        "url": "https://brand-impersonation-typosquatting-watcher-api.p.rapidapi.com/v1/watch"
+      }
+    },
+    {
+      "name": "5. Feed Monitor — Discover Feeds",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-RapidAPI-Key", "value": "{{rapidapi_key}}" },
+          { "key": "X-RapidAPI-Host", "value": "public-feed-opportunity-monitor-api.p.rapidapi.com" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"page_url\":\"https://techcrunch.com\"}" },
+        "url": "https://public-feed-opportunity-monitor-api.p.rapidapi.com/v1/discover"
+      }
+    },
+    {
+      "name": "6. Feed Monitor — Monitor Feed",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-RapidAPI-Key", "value": "{{rapidapi_key}}" },
+          { "key": "X-RapidAPI-Host", "value": "public-feed-opportunity-monitor-api.p.rapidapi.com" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"source_url\":\"https://hnrss.org/frontpage\",\"keywords\":[\"AI\",\"API\"],\"webhook_channel\":\"n8n\"}" },
+        "url": "https://public-feed-opportunity-monitor-api.p.rapidapi.com/v1/monitor"
+      }
+    }
+  ]
+}

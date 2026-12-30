@@ -1,0 +1,34 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Buzz61 Labs — Domain Security & Email Posture API",
+    "version": "2.3.0",
+    "description": "OpenAPI schema ready for Dify, Flowise, and OpenAI Custom GPT Actions. Authenticate with X-RapidAPI-Key."
+  },
+  "servers": [{ "url": "https://domain-security-email-posture-api.p.rapidapi.com" }],
+  "paths": {
+    "/v1/audit": {
+      "get": {
+        "operationId": "auditDomain",
+        "summary": "Audit DNS, SPF recursive (x/10), DKIM, DMARC, TLS, HTTP headers, and copy-paste DNS fixes.",
+        "parameters": [
+          { "name": "domain", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "lang", "in": "query", "required": false, "schema": { "type": "string", "enum": ["en", "pt"], "default": "en" } }
+        ],
+        "responses": { "200": { "description": "Audit report JSON" } }
+      }
+    },
+    "/v1/compare": {
+      "get": {
+        "operationId": "compareDomains",
+        "summary": "Compare client domain security posture against a competitor domain.",
+        "parameters": [
+          { "name": "domain", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "competitor", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "lang", "in": "query", "required": false, "schema": { "type": "string", "enum": ["en", "pt"], "default": "en" } }
+        ],
+        "responses": { "200": { "description": "Comparison JSON" } }
+      }
+    }
+  }
+}
